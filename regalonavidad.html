@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi niño hermoso — Feliz Navidad</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tipografías elegantes vintage/scrapbook -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --wine-dark: #4a0712;
+      --wine: #5a0a16;
+      --wine-light: #780d1e;
+      --cream: #fdf6e7;
+      --cream-dark: #f2e4c9;
+      --gold: #c9a25e;
+      --gold-soft: #e5c990;
+      --ink: #3b1c20;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Lora', serif;
+      color: var(--ink);
+      background-color: var(--wine-dark);
+      overflow-x: hidden;
+    }
+
+    /* Fondo de cuadros gingham rojo vino y crema */
+    .bg-gingham {
+      background-color: #fbf3e4;
+      background-image:
+        linear-gradient(90deg, rgba(120, 13, 30, 0.22) 50%, transparent 50%),
+        linear-gradient(rgba(120, 13, 30, 0.22) 50%, transparent 50%);
+      background-size: 44px 44px;
+    }
+
+    .bg-gingham-dark {
+      background-color: var(--wine);
+      background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 50%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 50%, transparent 50%);
+      background-size: 40px 40px;
+    }
+
+    /* Fuentes personalizadas */
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+    .font-serif-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .font-sans-soft {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Marco tipo papel crema con borde festoneado/encaje */
+    .lace-card {
+      position: relative;
+      background: var(--cream);
+      border: 2px solid var(--gold-soft);
+      border-radius: 18px;
+      box-shadow:
+        0 0 0 8px var(--cream),
+        0 0 0 10px rgba(201, 162, 94, 0.45),
+        0 18px 40px rgba(45, 5, 12, 0.35);
+    }
+
+    .lace-card::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 26px;
+      border: 3px dashed rgba(253, 246, 231, 0.92);
+      pointer-events: none;
+    }
+
+    /* Copos de nieve cayendo suavemente */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 250, 240, 0.85);
+      user-select: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Tarjeta estilo postal vintage */
+    .postcard {
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #780d1e 0px,
+          #780d1e 12px,
+          #fdf6e7 12px,
+          #fdf6e7 24px,
+          #2c5530 24px,
+          #2c5530 36px,
+          #fdf6e7 36px,
+          #fdf6e7 48px
+        );
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(30, 4, 9, 0.35);
+    }
+
+    .postcard-inner {
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 28px 20px;
+    }
+
+    /* SOBRE INTERACTIVO */
+    .envelope-scene {
+      perspective: 1200px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      height: 245px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #e9d7b6;
+      border-radius: 8px;
+      box-shadow: 0 16px 35px rgba(35, 5, 10, 0.45);
+      border: 1px solid #d4bc91;
+    }
+
+    .envelope-letter-preview {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      height: 195px;
+      background: #fffaf0;
+      border: 1px solid #e2cfa9;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .envelope-wrapper.open .envelope-letter-preview {
+      transform: translateY(-75px);
+    }
+
+    .envelope-front-left {
+      position: absolute;
+      inset: 0;
+      background: #f4e7ce;
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 0 0 0 8px;
+      z-index: 3;
+      border-left: 1px solid #dcc59b;
+    }
+
+    .envelope-front-right {
+      position: absolute;
+      inset: 0;
+      background: #efe0c3;
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 0 0 8px 0;
+      z-index: 3;
+      border-right: 1px solid #dcc59b;
+    }
+
+    .envelope-front-bottom {
+      position: absolute;
+      inset: 0;
+      background: #f8edd8;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 8px 8px;
+      z-index: 4;
+      box-shadow: inset 0 -2px 6px rgba(120, 13, 30, 0.08);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 145px;
+      background: #e7d3b0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.3s;
+      z-index: 5;
+      border-top: 1px solid #d2b88b;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 112px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #9c1428, #5a0a16 70%, #3a040c);
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 210, 210, 0.35),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-soft);
+      font-size: 22px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      border: 2px solid rgba(201, 162, 94, 0.4);
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    /* Carta expandida */
+    .full-letter {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(20px);
+      transition: max-height 1s ease, opacity 0.8s ease, transform 0.8s ease, margin 0.6s ease;
+    }
+
+    .full-letter.visible {
+      max-height: 1200px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 28px;
+    }
+
+    .paper-lines {
+      background-color: #fffaf0;
+      background-image: linear-gradient(transparent 95%, rgba(201, 162, 94, 0.25) 95%);
+      background-size: 100% 2rem;
+      line-height: 2rem;
+    }
+
+    /* Polaroids */
+    .polaroid {
+      position: relative;
+      background: #fffdf8;
+      padding: 14px 14px 22px 14px;
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(35, 5, 12, 0.35);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      border: 1px solid #eadcc2;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.02) !important;
+      box-shadow: 0 20px 38px rgba(35, 5, 12, 0.48);
+      z-index: 10;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 96px;
+      height: 26px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(120, 13, 30, 0.72),
+        rgba(120, 13, 30, 0.72) 6px,
+        rgba(248, 232, 200, 0.82) 6px,
+        rgba(248, 232, 200, 0.82) 12px
+      );
+      opacity: 0.9;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+      border-left: 2px dotted rgba(255, 255, 255, 0.6);
+      border-right: 2px dotted rgba(255, 255, 255, 0.6);
+    }
+
+    .washi-tape.alt {
+      transform: translateX(-50%) rotate(4deg);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(201, 162, 94, 0.78),
+        rgba(201, 162, 94, 0.78) 6px,
+        rgba(255, 248, 232, 0.85) 6px,
+        rgba(255, 248, 232, 0.85) 12px
+      );
+    }
+
+    /* Tarjetas flip / notas desplegables */
+    .note-card {
+      perspective: 900px;
+      cursor: pointer;
+    }
+
+    .note-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 150px;
+      transition: transform 0.65s cubic-bezier(0.3, 1.2, 0.5, 1);
+      transform-style: preserve-3d;
+    }
+
+    .note-card.flipped .note-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .note-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(30, 4, 10, 0.25);
+    }
+
+    .note-front {
+      background: linear-gradient(145deg, #fdf6e7, #f0dfc0);
+      border: 2px solid var(--gold);
+      color: var(--wine);
+    }
+
+    .note-back {
+      background: linear-gradient(145deg, #780d1e, #4a0712);
+      border: 2px solid var(--gold-soft);
+      color: #fdf6e7;
+      transform: rotateY(180deg);
+    }
+
+    /* Vinilo girando */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl {
+      width: 165px;
+      height: 165px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #780d1e 0 18%, #c9a25e 18% 20%, #171717 20% 24%, #262626 25%, #111 26%, #242424 38%, #101010 39%, #222 52%, #0e0e0e 53%, #1d1d1d 68%, #0a0a0a 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(255, 255, 255, 0.08);
+      animation: spinVinyl 7s linear infinite;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vinyl::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background: var(--cream);
+      border-radius: 50%;
+      border: 2px solid #222;
+      z-index: 2;
+    }
+
+    /* Confeti de corazones */
+    .confetti-heart {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall 2.8s ease-in forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Botón No móvil */
+    #noBtn {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      position: relative;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Contenedor de copos de nieve -->
+  <div id="snowContainer" class="snow-container" aria-hidden="true"></div>
+
+  <!-- 1. PORTADA ESTILO TARJETA SCRAPBOOK -->
+  <header class="bg-gingham min-h-screen w-full flex flex-col items-center justify-center px-5 py-16 relative overflow-hidden">
+    <!-- Decoraciones sutiles en esquinas -->
+    <div class="absolute top-5 left-5 text-3xl sm:text-4xl opacity-80 select-none">🎀</div>
+    <div class="absolute top-5 right-5 text-3xl sm:text-4xl opacity-80 select-none">🎄</div>
+    <div class="absolute bottom-5 left-5 text-3xl sm:text-4xl opacity-80 select-none">❄️</div>
+    <div class="absolute bottom-5 right-5 text-3xl sm:text-4xl opacity-80 select-none">✨</div>
+
+    <div class="lace-card w-full max-w-xl px-6 py-12 sm:px-12 sm:py-16 text-center relative z-10">
+      <p class="font-sans-soft uppercase tracking-[0.28em] text-xs sm:text-sm text-[#780d1e] font-semibold mb-3">
+        ✦ Navidad 2026 ✦
+      </p>
+
+      <h1 class="font-serif-title text-4xl sm:text-5xl md:text-6xl font-bold text-[#5a0a16] leading-tight mb-4">
+        Para mi niño hermoso,<br />
+        <span class="font-script font-normal text-5xl sm:text-6xl md:text-7xl text-[#8a1224] block mt-2">
+          feliz navidad, mi amor
+        </span>
+      </h1>
+
+      <div class="w-24 h-[2px] bg-[#c9a25e] mx-auto my-5 rounded-full"></div>
+
+      <p class="font-script text-3xl sm:text-4xl text-[#5a0a16] mb-8">
+        De: Alyssa
+      </p>
+
+      <button
+        onclick="scrollToSection('contador')"
+        class="inline-flex items-center gap-2 bg-[#780d1e] hover:bg-[#5a0a16] active:scale-95 text-[#fdf6e7] font-sans-soft font-semibold px-8 py-4 rounded-full shadow-lg border-2 border-[#e5c990] transition-all duration-300 text-base sm:text-lg"
+      >
+        Abrir tu sorpresa 💌
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. CONTADOR DE TIEMPO JUNTOS -->
+  <section id="contador" class="bg-gingham-dark py-20 px-5 flex flex-col items-center justify-center relative">
+    <div class="w-full max-w-2xl postcard">
+      <div class="postcard-inner text-center">
+        <p class="font-sans-soft uppercase tracking-[0.2em] text-xs text-[#780d1e] font-bold mb-2">
+          Postal de nuestro amor ✉️
+        </p>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-[#5a0a16] mb-2">
+          Nuestro tiempo juntos
+        </h2>
+        <p class="text-sm sm:text-base text-[#6b3b42] italic mb-7">
+          Llevamos juntos desde el <strong class="text-[#5a0a16]">03 de abril de 2026</strong>
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+          <div class="bg-[#5a0a16] text-[#fdf6e7] rounded-xl py-4 px-2 shadow-md border border-[#c9a25e]">
+            <div id="days" class="font-serif-title text-3xl sm:text-4xl font-bold">0</div>
+            <div class="font-sans-soft text-xs uppercase tracking-widest text-[#e5c990] mt-1">Días</div>
+          </div>
+          <div class="bg-[#5a0a16] text-[#fdf6e7] rounded-xl py-4 px-2 shadow-md border border-[#c9a25e]">
+            <div id="hours" class="font-serif-title text-3xl sm:text-4xl font-bold">00</div>
+            <div class="font-sans-soft text-xs uppercase tracking-widest text-[#e5c990] mt-1">Horas</div>
+          </div>
+          <div class="bg-[#5a0a16] text-[#fdf6e7] rounded-xl py-4 px-2 shadow-md border border-[#c9a25e]">
+            <div id="minutes" class="font-serif-title text-3xl sm:text-4xl font-bold">00</div>
+            <div class="font-sans-soft text-xs uppercase tracking-widest text-[#e5c990] mt-1">Minutos</div>
+          </div>
+          <div class="bg-[#5a0a16] text-[#fdf6e7] rounded-xl py-4 px-2 shadow-md border border-[#c9a25e]">
+            <div id="seconds" class="font-serif-title text-3xl sm:text-4xl font-bold">00</div>
+            <div class="font-sans-soft text-xs uppercase tracking-widest text-[#e5c990] mt-1">Segundos</div>
+          </div>
+        </div>
+
+        <p id="countdownNote" class="font-sans-soft text-xs text-[#780d1e] italic">
+          Y cada segundo a tu lado vale oro ✨
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EL SOBRE INTERACTIVO CON LA CARTA DE NAVIDAD -->
+  <section id="carta" class="bg-gingham py-20 px-5 flex flex-col items-center justify-center">
+    <div class="w-full max-w-3xl text-center">
+      <p class="font-sans-soft uppercase tracking-[0.22em] text-xs font-bold text-[#5a0a16] bg-[#fdf6e7]/90 inline-block px-4 py-1.5 rounded-full border border-[#c9a25e] mb-4">
+        Toca el sello de cera para abrir
+      </p>
+      <h2 class="font-script text-5xl sm:text-6xl text-[#5a0a16] drop-shadow-sm mb-10">
+        Una carta para ti
+      </h2>
+
+      <!-- Sobre CSS animado -->
+      <div class="envelope-scene px-2">
+        <div id="envelope" class="envelope-wrapper" onclick="toggleEnvelope()" role="button" tabindex="0" aria-label="Abrir sobre con carta de Navidad">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-preview">
+            <span class="font-script text-3xl text-[#780d1e]">Para mi amor lindo</span>
+            <span class="font-sans-soft text-xs text-[#6b3b42] mt-1">Haz clic para leerla completa ♥</span>
+          </div>
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">♥</div>
+        </div>
+      </div>
+
+      <!-- Carta completa desplegable -->
+      <div id="fullLetter" class="full-letter w-full max-w-2xl mx-auto">
+        <div class="paper-lines rounded-2xl p-7 sm:p-10 text-left shadow-2xl border-2 border-[#e5c990] relative">
+          <div class="absolute top-3 right-4 text-2xl opacity-70">🎄</div>
+          <p class="font-script text-4xl text-[#5a0a16] mb-4">Feliz Navidad, mi amor lindo,</p>
+          <p class="text-[#3b1c20] text-base sm:text-lg leading-relaxed whitespace-pre-line">
+Feliz Navidad mi amor lindo, este año aprendi muchas cosas gracias a ti, pero, la más importante es que aprendí a amarte. Pasar tiempo a tu lado me cura el alma, prometo estar contigo hasta la eternidad y, aunque hoy no podremos estar juntos, te pensaré en cada cosa que haga, cuando ayude a hacer la comida, al momento de rezar antes de cenar, cuando mire el cielo con los fuegos artificiales y te desee una feliz navidad, porque aunque estemos dintanciados, yo siempre te llevaré en mi corazón y desearé que pases ese momento conmigo. Te amo y nunca dejare de hacerlo mi amor, te mando muchos besos.
+          </p>
+          <p class="font-script text-3xl sm:text-4xl text-[#780d1e] text-right mt-6">
+            Con todo mi amor, Alyssa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PREGUNTA INTERACTIVA (SÍ / NO) -->
+  <section id="pregunta" class="bg-gingham-dark py-20 px-5 flex flex-col items-center justify-center">
+    <div class="w-full max-w-xl bg-[#fdf6e7] rounded-2xl p-8 sm:p-12 text-center shadow-2xl border-4 border-[#e5c990] relative overflow-hidden">
+      <div class="text-4xl mb-3">🎀</div>
+      <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-[#5a0a16] leading-snug mb-8">
+        ¿Me amas y quieres pasar muchas navidades más conmigo?
+      </h2>
+
+      <div id="questionArea" class="flex flex-wrap items-center justify-center gap-4 min-h-[72px] relative">
+        <button
+          id="yesBtn"
+          onclick="sayYes()"
+          class="bg-[#780d1e] hover:bg-[#5a0a16] active:scale-95 text-[#fdf6e7] font-sans-soft font-bold px-7 py-3.5 rounded-full shadow-lg border-2 border-[#e5c990] transition-all duration-300 text-base sm:text-lg"
+        >
+          Sí, muchísimo ❤️
+        </button>
+
+        <button
+          id="noBtn"
+          onmouseenter="moveNoButton()"
+          onclick="moveNoButton()"
+          ontouchstart="moveNoButton(event)"
+          class="bg-[#e8dcc7] text-[#5a0a16] font-sans-soft font-semibold px-7 py-3.5 rounded-full shadow border border-[#c9a25e] text-base sm:text-lg"
+        >
+          No
+        </button>
+      </div>
+
+      <div id="yesMessage" class="hidden mt-6 p-5 rounded-xl bg-[#5a0a16]/10 border border-[#c9a25e]">
+        <p class="font-script text-4xl text-[#780d1e] mb-1">¡Sabía que dirías que sí!</p>
+        <p class="font-sans-soft font-semibold text-[#5a0a16] text-base sm:text-lg">
+          Te amo infinito, mi niño hermoso. ❤️✨
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GALERÍA POLAROID: MOMENTOS JUNTOS -->
+  <section id="momentos" class="bg-gingham py-20 px-5">
+    <div class="w-full max-w-5xl mx-auto text-center">
+      <p class="font-sans-soft uppercase tracking-[0.22em] text-xs font-bold text-[#5a0a16] bg-[#fdf6e7]/90 inline-block px-4 py-1.5 rounded-full border border-[#c9a25e] mb-3">
+        Recuerdos favoritos 📸
+      </p>
+      <h2 class="font-script text-5xl sm:text-6xl text-[#5a0a16] mb-12">
+        Momentos juntos
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 items-start px-2">
+        <!-- Foto 1 -->
+        <article class="polaroid md:-rotate-3">
+          <div class="washi-tape"></div>
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#f2e4c9] flex items-center justify-center">
+            <img
+              id="img-1"
+              src="image_b6fc99.jpg"
+              alt="Cuando jugamos roblox juntos"
+              class="w-full h-full object-cover"
+              onerror="handleImageError(this, 'img-fallback-1')"
+            />
+            <div id="img-fallback-1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-[#780d1e] bg-[#f7ecda]">
+              <span class="text-4xl mb-2">🎮</span>
+              <span class="font-sans-soft text-xs font-semibold">Toca la camarita para poner tu foto</span>
+            </div>
+            <!-- Botón discreto para subir/reemplazar foto -->
+            <label for="upload-1" title="Cambiar foto" class="absolute bottom-2 right-2 bg-[#5a0a16]/85 hover:bg-[#5a0a16] text-[#fdf6e7] w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shadow-md border border-[#e5c990] text-sm">
+              📷
+            </label>
+            <input id="upload-1" type="file" accept="image/*" class="hidden" onchange="previewUpload(event, 'img-1', 'img-fallback-1')" />
+          </div>
+          <p class="mt-4 font-serif-title italic text-lg sm:text-xl text-[#4a0712] leading-snug">
+            “Cuando jugamos roblox juntos y los dos eramos unos moquitos.”
+          </p>
+        </article>
+
+        <!-- Foto 2 -->
+        <article class="polaroid md:rotate-2 md:translate-y-4">
+          <div class="washi-tape alt"></div>
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#f2e4c9] flex items-center justify-center">
+            <img
+              id="img-2"
+              src="image_b6fd39.jpg"
+              alt="Cuando nos escapamos del colegio"
+              class="w-full h-full object-cover"
+              onerror="handleImageError(this, 'img-fallback-2')"
+            />
+            <div id="img-fallback-2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-[#780d1e] bg-[#f7ecda]">
+              <span class="text-4xl mb-2">💋</span>
+              <span class="font-sans-soft text-xs font-semibold">Toca la camarita para poner tu foto</span>
+            </div>
+            <label for="upload-2" title="Cambiar foto" class="absolute bottom-2 right-2 bg-[#5a0a16]/85 hover:bg-[#5a0a16] text-[#fdf6e7] w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shadow-md border border-[#e5c990] text-sm">
+              📷
+            </label>
+            <input id="upload-2" type="file" accept="image/*" class="hidden" onchange="previewUpload(event, 'img-2', 'img-fallback-2')" />
+          </div>
+          <p class="mt-4 font-serif-title italic text-lg sm:text-xl text-[#4a0712] leading-snug">
+            “Cuando nos escapamos del colegio y nos dimos muchos besos.”
+          </p>
+        </article>
+
+        <!-- Foto 3 -->
+        <article class="polaroid md:-rotate-2">
+          <div class="washi-tape"></div>
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#f2e4c9] flex items-center justify-center">
+            <img
+              id="img-3"
+              src="image_b70021.jpg"
+              alt="Todo lo que paso antes de esa foto"
+              class="w-full h-full object-cover"
+              onerror="handleImageError(this, 'img-fallback-3')"
+            />
+            <div id="img-fallback-3" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-[#780d1e] bg-[#f7ecda]">
+              <span class="text-4xl mb-2">🤍</span>
+              <span class="font-sans-soft text-xs font-semibold">Toca la camarita para poner tu foto</span>
+            </div>
+            <label for="upload-3" title="Cambiar foto" class="absolute bottom-2 right-2 bg-[#5a0a16]/85 hover:bg-[#5a0a16] text-[#fdf6e7] w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shadow-md border border-[#e5c990] text-sm">
+              📷
+            </label>
+            <input id="upload-3" type="file" accept="image/*" class="hidden" onchange="previewUpload(event, 'img-3', 'img-fallback-3')" />
+          </div>
+          <p class="mt-4 font-serif-title italic text-lg sm:text-xl text-[#4a0712] leading-snug">
+            “Todo lo que paso antes de esa foto.”
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RAMO DE FLORES / PALABRAS BONITAS -->
+  <section id="palabras" class="bg-gingham-dark py-20 px-5">
+    <div class="w-full max-w-4xl mx-auto text-center">
+      <p class="font-sans-soft uppercase tracking-[0.22em] text-xs font-bold text-[#e5c990] mb-2">
+        Toca cada notita para abrirla 💌
+      </p>
+      <h2 class="font-script text-5xl sm:text-6xl text-[#fdf6e7] mb-10">
+        Cosas que amo de ti
+      </h2>
+
+      <!-- Ramo central ilustrado -->
+      <div class="mb-10 flex justify-center">
+        <div class="bg-[#fdf6e7]/10 border border-[#e5c990]/40 rounded-full px-8 py-5 inline-flex items-center gap-3 shadow-xl">
+          <span class="text-4xl sm:text-5xl">🌹</span>
+          <span class="text-5xl sm:text-6xl">💐</span>
+          <span class="text-4xl sm:text-5xl">🌷</span>
+        </div>
+      </div>
+
+      <!-- 4 notitas interactivas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <div class="note-card" onclick="this.classList.toggle('flipped')">
+          <div class="note-card-inner">
+            <div class="note-face note-front">
+              <span class="text-3xl mb-2">💌</span>
+              <span class="font-serif-title text-2xl font-bold">Notita #1</span>
+              <span class="font-sans-soft text-xs text-[#780d1e]/80 mt-1">Toca para leer</span>
+            </div>
+            <div class="note-face note-back">
+              <p class="font-serif-title italic text-xl sm:text-2xl leading-snug">
+                “Amo como se forman tus hoyuelos cuando sonries.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-card" onclick="this.classList.toggle('flipped')">
+          <div class="note-card-inner">
+            <div class="note-face note-front">
+              <span class="text-3xl mb-2">✨</span>
+              <span class="font-serif-title text-2xl font-bold">Notita #2</span>
+              <span class="font-sans-soft text-xs text-[#780d1e]/80 mt-1">Toca para leer</span>
+            </div>
+            <div class="note-face note-back">
+              <p class="font-serif-title italic text-xl sm:text-2xl leading-snug">
+                “Amo tu lunar en tu nariz, a la altura de tu lagrimal.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-card" onclick="this.classList.toggle('flipped')">
+          <div class="note-card-inner">
+            <div class="note-face note-front">
+              <span class="text-3xl mb-2">🤍</span>
+              <span class="font-serif-title text-2xl font-bold">Notita #3</span>
+              <span class="font-sans-soft text-xs text-[#780d1e]/80 mt-1">Toca para leer</span>
+            </div>
+            <div class="note-face note-back">
+              <p class="font-serif-title italic text-xl sm:text-2xl leading-snug">
+                “Gracias por quedarte.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-card" onclick="this.classList.toggle('flipped')">
+          <div class="note-card-inner">
+            <div class="note-face note-front">
+              <span class="text-3xl mb-2">🏡</span>
+              <span class="font-serif-title text-2xl font-bold">Notita #4</span>
+              <span class="font-sans-soft text-xs text-[#780d1e]/80 mt-1">Toca para leer</span>
+            </div>
+            <div class="note-face note-back">
+              <p class="font-serif-title italic text-xl sm:text-2xl leading-snug">
+                “Contigo me siento en casa.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CANCIÓN QUE ME RECUERDA A TI -->
+  <section id="cancion" class="bg-gingham py-20 px-5">
+    <div class="w-full max-w-3xl mx-auto lace-card p-6 sm:p-10 text-center">
+      <p class="font-sans-soft uppercase tracking-[0.22em] text-xs font-bold text-[#780d1e] mb-2">
+        Reproductor especial 🎶
+      </p>
+      <h2 class="font-script text-5xl sm:text-6xl text-[#5a0a16] mb-6">
+        Canción que me recuerda a ti
+      </h2>
+
+      <!-- Cabecera disco de vinilo -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-8">
+        <div class="vinyl" aria-hidden="true"></div>
+        <div class="text-center sm:text-left">
+          <p class="font-sans-soft text-xs uppercase tracking-widest text-[#780d1e] font-bold">Sonando ahora</p>
+          <h3 class="font-serif-title text-3xl sm:text-4xl font-bold text-[#4a0712] mt-1">
+            Reina Pepiada
+          </h3>
+          <p class="font-serif-title italic text-xl text-[#6b3b42]">Álvaro Díaz</p>
+          <a
+            href="https://www.youtube.com/watch?v=A0bId8or91o"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 mt-4 bg-[#780d1e] hover:bg-[#5a0a16] text-[#fdf6e7] font-sans-soft text-sm font-semibold px-5 py-2.5 rounded-full shadow border border-[#e5c990] transition"
+          >
+            Abrir en YouTube ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Iframe oficial de YouTube -->
+      <div class="w-full aspect-video rounded-xl overflow-hidden shadow-xl border-2 border-[#c9a25e] bg-black">
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/A0bId8or91o"
+          title="Reina Pepiada - Álvaro Díaz"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="bg-[#4a0712] text-[#fdf6e7] text-center py-8 px-4 border-t-2 border-[#c9a25e]">
+    <p class="font-script text-3xl sm:text-4xl text-[#e5c990]">Feliz Navidad, mi niño hermoso</p>
+    <p class="font-sans-soft text-xs tracking-widest uppercase opacity-80 mt-2">
+      Hecho con todo el amor del mundo por Alyssa ❤️
+    </p>
+  </footer>
+
+  <script>
+    // Desplazamiento suave desde el botón de portada
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Copos de nieve cayendo suavemente
+    function createSnowflakes() {
+      const container = document.getElementById('snowContainer');
+      const symbols = ['❄', '❅', '•', '✦'];
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+        flake.style.animationDuration = (Math.random() * 8 + 7) + 's';
+        flake.style.animationDelay = (Math.random() * 8) + 's';
+        flake.style.opacity = (Math.random() * 0.55 + 0.35).toString();
+        container.appendChild(flake);
+      }
+    }
+
+    // Contador en vivo desde el 03 de abril de 2026 (00:00:00)
+    const startDate = new Date(2026, 3, 3, 0, 0, 0).getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      let diff = Math.abs(now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * (1000 * 60 * 60 * 24);
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * (1000 * 60 * 60);
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * (1000 * 60);
+      const seconds = Math.floor(diff / 1000);
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+      const note = document.getElementById('countdownNote');
+      if (now < startDate) {
+        note.textContent = 'Cada segundo nos acerca más a nuestro día especial ✨';
+      } else {
+        note.textContent = 'Y cada segundo a tu lado vale oro ✨';
+      }
+    }
+
+    // Abrir/cerrar sobre de la carta
+    function toggleEnvelope() {
+      const envelope = document.getElementById('envelope');
+      const fullLetter = document.getElementById('fullLetter');
+      envelope.classList.toggle('open');
+      fullLetter.classList.toggle('visible');
+    }
+
+    // Botón "No" escapista
+    let noMoves = 0;
+    function moveNoButton(e) {
+      if (e) e.preventDefault();
+      const btn = document.getElementById('noBtn');
+      noMoves++;
+      const x = (Math.random() - 0.5) * 180;
+      const y = (Math.random() - 0.5) * 90;
+      const scale = Math.max(0.55, 1 - noMoves * 0.08);
+      btn.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    }
+
+    // Botón "Sí" con mensaje y confeti de corazones/nieve
+    function sayYes() {
+      document.getElementById('yesMessage').classList.remove('hidden');
+      document.getElementById('noBtn').style.display = 'none';
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const emojis = ['❤️', '💖', '❄️', '✨', '🌹', '💌'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (Math.random() * 18 + 18) + 'px';
+        el.style.animationDuration = (Math.random() * 1.8 + 1.8) + 's';
+        el.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4000);
+      }
+    }
+
+    // Fallback si no carga la imagen local
+    function handleImageError(img, fallbackId) {
+      img.classList.add('hidden');
+      const fallback = document.getElementById(fallbackId);
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    // Permitir subir/reemplazar las fotos en las Polaroid desde el celular o compu
+    function previewUpload(event, imgId, fallbackId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById(imgId);
+        const fallback = document.getElementById(fallbackId);
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        if (fallback) fallback.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Inicializar al cargar
+    window.onload = function () {
+      createSnowflakes();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    };
+  </script>
+</body>
+</html>
